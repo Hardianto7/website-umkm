@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Tombol promo
   const promoButton = document.querySelector("#promoButton");
 
   if (promoButton) {
@@ -9,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hamburger menu
   const menuButton = document.querySelector(".nav-toggle");
   const navMenu = document.querySelector("#nav-menu");
 
@@ -43,19 +41,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Tutup menu setelah link dipilih
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
 
-    // Tutup menu menggunakan tombol Escape
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         closeMenu();
       }
     });
 
-    // Tutup menu saat kembali ke tampilan desktop
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 768) {
         closeMenu();

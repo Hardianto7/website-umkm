@@ -1,0 +1,47 @@
+[
+  {
+    "id": "kopi-mantan",
+    "name": "Kopi Mantan",
+    "category": "Kopi",
+    "price": 30000,
+    "stock": 12,
+    "featured": true,
+    "description": "Karakter kopi pahit dengan 2 shot espresso."
+  },
+  {
+    "id": "cold-brew-aren",
+    "name": "Cold Brew Aren",
+    "category": "Kopi",
+    "price": 22000,
+    "stock": 4,
+    "featured": false,
+    "description": "Kopi dingin dengan rasa ringan dan manis aren seimbang."
+  },
+  {
+    "id": "matchalate",
+    "name": "Matchalate",
+    "category": "Non-Kopi",
+    "price": 27000,
+    "stock": 20,
+    "featured": false,
+    "description": "Minuman matcha dengan rasa lembut dan menyegarkan."
+  },
+  {
+    "id": "red-velvet",
+    "name": "Red Velvet",
+    "category": "Non-Kopi",
+    "price": 25000,
+    "stock": 4,
+    "featured": false,
+    "description": "Minuman dengan rasa cokelat lembut dan manis vanila."
+  },
+  {
+    "id": "paket-seduh",
+    "name": "Paket Seduh",
+    "category": "Bundling",
+    "price": 75000,
+    "stock": 0,
+    "featured": false,
+    "description": "Kopi 250 gram, filter, dan panduan seduh untuk pemula."
+  }
+]

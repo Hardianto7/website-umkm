@@ -2,10 +2,6 @@
 
 console.log("JavaScript aktif");
 
-// ==========================================
-// 1. DATA PRODUK UMKM (P10)
-// ==========================================
-
 const produkUmkm = [
   {
     nama: "Kopi Mantan",
@@ -56,11 +52,6 @@ produkUmkm.forEach((produk) => {
   );
 });
 
-
-// ==========================================
-// 2. FUNCTION FORMAT RUPIAH
-// ==========================================
-
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -70,11 +61,6 @@ function formatRupiah(nilai) {
 }
 
 console.log(formatRupiah(produkUmkm[0].harga));
-
-
-// ==========================================
-// 3. FUNCTION STATUS STOK
-// ==========================================
 
 function statusStok(stok) {
   if (stok <= 0) {
@@ -101,11 +87,6 @@ console.log(statusStok(0));
 console.log(statusStok(3));
 console.log(statusStok(12));
 
-
-// ==========================================
-// 4. FUNCTION LABEL KATEGORI
-// ==========================================
-
 function labelKategori(kategori) {
   switch (kategori) {
     case "Kopi":
@@ -126,11 +107,6 @@ function labelKategori(kategori) {
   }
 }
 
-
-// ==========================================
-// 5. DOM SELECTION P11
-// ==========================================
-
 const produkGrid = document.querySelector("#produk-grid");
 const produkStatus = document.querySelector("#produk-status");
 const tombolFilter = document.querySelectorAll("[data-filter]");
@@ -138,11 +114,6 @@ const tombolFilter = document.querySelectorAll("[data-filter]");
 console.log("Target grid:", produkGrid);
 console.log("Target status:", produkStatus);
 console.log("Tombol filter:", tombolFilter);
-
-
-// ==========================================
-// 6. FUNCTION MEMBUAT ELEMEN PRODUK
-// ==========================================
 
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
@@ -170,10 +141,8 @@ function buatElemenProduk(produk) {
 
   stock.textContent = status.label;
 
-  // Memasukkan elemen produk ke kartu
   card.append(title, category, price, stock);
 
-  // Membuat tombol Sembunyikan (P11-E08)
   const removeButton = document.createElement("button");
 
   removeButton.type = "button";
@@ -192,11 +161,6 @@ function buatElemenProduk(produk) {
   return card;
 }
 
-
-// ==========================================
-// 7. FUNCTION EMPTY STATE P11
-// ==========================================
-
 function buatEmptyState(kategori) {
   const empty = document.createElement("p");
 
@@ -208,30 +172,21 @@ function buatEmptyState(kategori) {
   return empty;
 }
 
-
-// ==========================================
-// 8. FUNCTION RENDER PRODUK P11
-// ==========================================
-
 function renderProduk(kategoriAktif = "Semua") {
 
-  // Memeriksa target HTML
   if (!produkGrid || !produkStatus) {
     console.warn("Target render produk tidak ditemukan.");
     return;
   }
 
-  // Memfilter produk berdasarkan kategori
   const produkTampil = kategoriAktif === "Semua"
     ? produkUmkm
     : produkUmkm.filter(
         (produk) => produk.kategori === kategoriAktif
       );
 
-  // Menghapus isi grid sebelumnya
   produkGrid.replaceChildren();
 
-  // Menampilkan empty state jika tidak ada produk
   if (produkTampil.length === 0) {
     produkGrid.append(buatEmptyState(kategoriAktif));
 
@@ -243,29 +198,19 @@ function renderProduk(kategoriAktif = "Semua") {
     return;
   }
 
-  // Menampilkan kartu produk
   produkTampil.forEach((produk) => {
     produkGrid.append(buatElemenProduk(produk));
   });
 
-  // Memperbarui status produk
   produkStatus.textContent =
     `${produkTampil.length} produk ditampilkan.`;
 
-  // Debugging hasil render
   console.log("Kategori aktif:", kategoriAktif);
   console.log("Jumlah produk ditampilkan:", produkTampil.length);
   console.table(produkTampil);
 }
 
-
-// Menampilkan semua produk saat halaman dibuka
 renderProduk();
-
-
-// ==========================================
-// 9. EVENT LISTENER FILTER P11
-// ==========================================
 
 tombolFilter.forEach((tombol) => {
 
@@ -274,17 +219,12 @@ tombolFilter.forEach((tombol) => {
     const tombolAktif = event.currentTarget;
     const kategori = tombolAktif.dataset.filter;
 
-    // Menghapus class aktif dari semua tombol
     tombolFilter.forEach((item) => {
       item.classList.remove("is-active");
     });
 
-    // Menambahkan class aktif pada tombol yang diklik
     tombolAktif.classList.add("is-active");
 
-    // Menampilkan produk sesuai kategori
     renderProduk(kategori);
-
   });
-
 });
