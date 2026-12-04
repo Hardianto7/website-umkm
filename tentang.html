@@ -4,34 +4,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tentang Kopi Kenangan - Website UMKM</title>
+  <title>Tentang Kami - Kopi Kenangan</title>
   <link rel="stylesheet" href="css/style.css" />
 
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js"></script>
 </head>
 
 <body>
+  <!-- Skip Link -->
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <!-- Header & Navigasi -->
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
       <a class="brand" href="index.html">Kopi Kenangan</a>
-      <ul>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-menu">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="index.html">Beranda</a></li>
-        <li><a href="tentang.html" aria-current="page">Tentang Kami</a>
+        <li><a href="tentang.html" aria-current="page">Tentang Kami</a></li>
         <li><a href="produk.html">Produk</a></li>
         <li><a href="galeri.html">Galeri</a></li>
         <li><a href="kontak.html">Kontak</a></li>
       </ul>
     </nav>
   </header>
+
+  <!-- Konten Utama -->
   <main id="konten" class="page">
+    <!-- Cerita Usaha -->
     <section aria-labelledby="tentang-title">
       <p class="eyebrow">Cerita Usaha</p>
       <h1 id="tentang-title">Tentang Kopi Kenangan</h1>
-      <p>Kopi Kenangan adalah UMKM Jamaica yang mengolah kopi lokal untuk melupakan mantan.</p>
-      <img src="assets/images/kopi kenangan.jpg" width="640" height="360" loading="lazy"
-        alt="Etalase Kopi Nusa berisi kemasan kopi lokal" />
+      <p>
+        Kopi Kenangan adalah UMKM Jamaica yang mengolah kopi lokal untuk
+        melupakan mantan.
+      </p>
+      <img
+        src="assets/images/kopi kenangan.jpg"
+        width="640"
+        height="360"
+        loading="lazy"
+        alt="Etalase Kopi Kenangan berisi kemasan kopi lokal" />
     </section>
+
+    <!-- Nilai Usaha -->
     <section aria-labelledby="nilai-title">
       <h2 id="nilai-title">Nilai yang Kami Bawa</h2>
       <ul>
@@ -41,9 +67,14 @@
       </ul>
     </section>
   </main>
+
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>&copy; 2026 Kopi Kenangan. Data pada halaman ini bersifat dummy.</p>
+    <p>© 2026 Kopi Kenangan. Data pada halaman ini bersifat dummy.</p>
   </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
 </body>
 
 </html>

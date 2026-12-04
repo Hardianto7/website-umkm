@@ -1,26 +1,35 @@
 <!doctype html>
-
 <html lang="id">
-
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Galeri Kopi kenangan</title>
+  <title>Galeri - Kopi Kenangan</title>
   <link rel="stylesheet" href="css/style.css" />
 
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js"></script>
 </head>
 
-
 <body>
+  <!-- Skip Link -->
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
+  <!-- Header & Navigasi -->
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
       <a class="brand" href="index.html">Kopi Kenangan</a>
 
-      <ul>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-menu">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="tentang.html">Tentang Kami</a></li>
         <li><a href="produk.html">Produk</a></li>
@@ -28,20 +37,23 @@
         <li><a href="kontak.html">Kontak</a></li>
       </ul>
     </nav>
-
   </header>
 
+  <!-- Konten Utama -->
   <main id="konten" class="page">
-
     <h1>Galeri Kopi Kenangan</h1>
 
+    <!-- Media Usaha -->
     <section aria-labelledby="media-title">
       <h2 id="media-title">Media Usaha</h2>
 
       <div class="gallery-grid">
-
         <figure class="media-card">
-          <img src="assets/images/etalase_kopi.jpg" width="640" height="360" loading="lazy"
+          <img
+            src="assets/images/etalase_kopi.jpg"
+            width="640"
+            height="360"
+            loading="lazy"
             alt="Etalase Kopi Kenangan berisi kemasan kopi lokal" />
           <figcaption>
             Etalase produk membantu pelanggan mengenali pilihan kopi.
@@ -49,44 +61,42 @@
         </figure>
 
         <figure class="media-card">
-          <img src="assets/images/Menyeduh kopi kenangan.jpg" alt="Barista menuang air panas ke dripper kopi" />
+          <img
+            src="assets/images/Menyeduh kopi kenangan.jpg"
+            width="640"
+            height="360"
+            loading="lazy"
+            alt="Barista menuang air panas ke dripper kopi" />
           <figcaption>
             Proses seduh manual menjadi bagian dari cerita produk.
           </figcaption>
         </figure>
-
       </div>
     </section>
-    <!-- =========================
-     AUDIO
-     ========================= -->
 
+    <!-- Audio Suasana Kedai -->
     <section aria-labelledby="audio-title">
+      <h2 id="audio-title">Suasana Kedai Kopi Kenangan</h2>
 
-      <h2 id="audio-title">
-        Suasana Kedai Kopi Kenangan
-      </h2>
+      <div class="media-card">
+        <p id="audio-note">
+          Dengarkan suasana kedai Kopi Kenangan sambil melihat berbagai pilihan kopi lokal kami.
+        </p>
 
-      <p id="audio-note">
-        Dengarkan suasana kedai Kopi Kenangan sambil melihat
-        berbagai pilihan kopi lokal kami.
-      </p>
-
-      <audio controls aria-describedby="audio-note" src="assets/audio/Suasana Kopi Kenangan.mpeg">
-
-        Browser Anda tidak mendukung pemutar audio.
-
-      </audio>
+        <audio controls aria-describedby="audio-note" src="assets/audio/Suasana Kopi Kenangan.mpeg">
+          Browser Anda tidak mendukung pemutar audio.
+        </audio>
+      </div>
     </section>
-
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>&copy; 2026 Kopi Kenangan. Data pada halaman ini bersifat dummy.</p>
+    <p>© 2026 Kopi Kenangan. Data pada halaman ini bersifat dummy.</p>
   </footer>
 
+  <!-- JavaScript -->
   <script src="js/script.js"></script>
-
 </body>
 
 </html>

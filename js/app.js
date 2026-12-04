@@ -40,18 +40,6 @@ const produkUmkm = [
   }
 ];
 
-console.table(produkUmkm);
-
-// Debugging data produk
-produkUmkm.forEach((produk) => {
-  console.log(
-    "Debug produk:",
-    produk.nama,
-    "stok:",
-    produk.stok
-  );
-});
-
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -59,8 +47,6 @@ function formatRupiah(nilai) {
     maximumFractionDigits: 0
   }).format(nilai);
 }
-
-console.log(formatRupiah(produkUmkm[0].harga));
 
 function statusStok(stok) {
   if (stok <= 0) {
@@ -83,10 +69,6 @@ function statusStok(stok) {
   };
 }
 
-console.log(statusStok(0));
-console.log(statusStok(3));
-console.log(statusStok(12));
-
 function labelKategori(kategori) {
   switch (kategori) {
     case "Kopi":
@@ -107,13 +89,9 @@ function labelKategori(kategori) {
   }
 }
 
-const produkGrid = document.querySelector("#produk-grid");
-const produkStatus = document.querySelector("#produk-status");
+const produkGrid = document.querySelector("#produk-dinamis");
+const produkStatus = document.querySelector("#catalog-status");
 const tombolFilter = document.querySelectorAll("[data-filter]");
-
-console.log("Target grid:", produkGrid);
-console.log("Target status:", produkStatus);
-console.log("Tombol filter:", tombolFilter);
 
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
@@ -144,14 +122,12 @@ function buatElemenProduk(produk) {
   card.append(title, category, price, stock);
 
   const removeButton = document.createElement("button");
-
   removeButton.type = "button";
   removeButton.textContent = "Sembunyikan";
   removeButton.classList.add("ghost-button");
 
   removeButton.addEventListener("click", () => {
     card.remove();
-
     produkStatus.textContent =
       "Satu kartu disembunyikan dari tampilan sementara.";
   });
@@ -163,19 +139,14 @@ function buatElemenProduk(produk) {
 
 function buatEmptyState(kategori) {
   const empty = document.createElement("p");
-
   empty.classList.add("empty-state");
-
-  empty.textContent =
-    `Belum ada produk pada kategori ${kategori}.`;
+  empty.textContent = `Belum ada produk pada kategori ${kategori}.`;
 
   return empty;
 }
 
 function renderProduk(kategoriAktif = "Semua") {
-
   if (!produkGrid || !produkStatus) {
-    console.warn("Target render produk tidak ditemukan.");
     return;
   }
 
@@ -189,12 +160,7 @@ function renderProduk(kategoriAktif = "Semua") {
 
   if (produkTampil.length === 0) {
     produkGrid.append(buatEmptyState(kategoriAktif));
-
     produkStatus.textContent = "0 produk ditemukan.";
-
-    console.log("Kategori aktif:", kategoriAktif);
-    console.log("Jumlah produk ditampilkan:", 0);
-
     return;
   }
 
@@ -202,28 +168,23 @@ function renderProduk(kategoriAktif = "Semua") {
     produkGrid.append(buatElemenProduk(produk));
   });
 
-  produkStatus.textContent =
-    `${produkTampil.length} produk ditampilkan.`;
-
-  console.log("Kategori aktif:", kategoriAktif);
-  console.log("Jumlah produk ditampilkan:", produkTampil.length);
-  console.table(produkTampil);
+  produkStatus.textContent = `${produkTampil.length} produk ditampilkan.`;
 }
 
 renderProduk();
 
 tombolFilter.forEach((tombol) => {
-
   tombol.addEventListener("click", (event) => {
-
     const tombolAktif = event.currentTarget;
     const kategori = tombolAktif.dataset.filter;
 
     tombolFilter.forEach((item) => {
       item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
     });
 
     tombolAktif.classList.add("is-active");
+    tombolAktif.setAttribute("aria-pressed", "true");
 
     renderProduk(kategori);
   });

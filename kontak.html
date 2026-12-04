@@ -1,19 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kontak - Kopi Kenangan</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="js/app.js"></script>
 </head>
+
 <body>
+  <!-- Skip Link -->
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
+  <!-- Header & Navigasi -->
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
       <a class="brand" href="index.html">Kopi Kenangan</a>
-      <ul>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-menu">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="tentang.html">Tentang Kami</a></li>
         <li><a href="galeri.html">Galeri</a></li>
@@ -23,34 +39,63 @@
     </nav>
   </header>
 
+  <!-- Konten Utama -->
   <main id="konten" class="page">
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Hubungi Kami</p>
-      <h1 id="hero-title">Pesan Kopi Kenangan</h1>
-      <p>Silakan isi form berikut untuk melakukan pemesanan atau menyampaikan pertanyaan kepada Kopi Kenangan.</p>
+      <div class="hero-content">
+        <p class="eyebrow">Hubungi Kami</p>
+        <h1 id="hero-title">Pesan Kopi Kenangan</h1>
+        <p>
+          Silakan isi form berikut untuk melakukan pemesanan atau menyampaikan
+          pertanyaan kepada Kopi Kenangan.
+        </p>
+      </div>
     </section>
 
+    <!-- Form Pemesanan -->
     <section aria-labelledby="form-pesanan">
       <h2 id="form-pesanan">Form Pemesanan</h2>
       <p>Isi data dengan lengkap agar kami dapat memproses pesanan dengan lebih mudah.</p>
-      <p id="form-feedback" class="form-feedback" aria-live="polite">Isi form kontak dengan lengkap.</p>
+      <p id="form-feedback" class="form-feedback" aria-live="polite">
+        Isi form kontak dengan lengkap.
+      </p>
 
       <form id="form-kontak" action="#" method="post" novalidate>
         <div class="field">
           <label for="nama">Nama Lengkap</label>
-          <input type="text" id="nama" name="nama" autocomplete="name" minlength="3" required aria-describedby="nama-error">
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            autocomplete="name"
+            minlength="3"
+            required
+            aria-describedby="nama-error" />
           <p id="nama-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="email">Alamat Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error" />
           <p id="email-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="telepon">Nomor Telepon (opsional)</label>
-          <input type="tel" id="telepon" name="telepon" autocomplete="tel" pattern="(\+62|62|0)8[1-9][0-9]{6,10}" aria-describedby="telepon-error">
+          <input
+            type="tel"
+            id="telepon"
+            name="telepon"
+            autocomplete="tel"
+            pattern="(\+62|62|0)8[1-9][0-9]{6,10}"
+            aria-describedby="telepon-error" />
           <p id="telepon-error" class="field-error" aria-live="polite"></p>
         </div>
 
@@ -80,14 +125,25 @@
 
         <fieldset aria-describedby="jenis-pesanan-error">
           <legend>Pilih Jenis Pesanan</legend>
-          <label><input type="radio" name="jenis-pesanan" value="Minum di Tempat" required> Minum di Tempat</label>
-          <label><input type="radio" name="jenis-pesanan" value="Bawa Pulang"> Bawa Pulang</label>
+          <label>
+            <input type="radio" name="jenis-pesanan" value="Minum di Tempat" required />
+            Minum di Tempat
+          </label>
+          <label>
+            <input type="radio" name="jenis-pesanan" value="Bawa Pulang" />
+            Bawa Pulang
+          </label>
         </fieldset>
         <p id="jenis-pesanan-error" class="field-error" aria-live="polite"></p>
 
         <div class="field">
           <label>
-            <input type="checkbox" id="persetujuan" name="persetujuan" required aria-describedby="persetujuan-error">
+            <input
+              type="checkbox"
+              id="persetujuan"
+              name="persetujuan"
+              required
+              aria-describedby="persetujuan-error" />
             Saya menyetujui data yang saya isi sudah benar.
           </label>
           <p id="persetujuan-error" class="field-error" aria-live="polite"></p>
@@ -95,7 +151,14 @@
 
         <div class="field">
           <label for="pesan">Pesan</label>
-          <textarea id="pesan" name="pesan" rows="5" minlength="20" placeholder="Tuliskan pesan kamu..." required aria-describedby="pesan-error"></textarea>
+          <textarea
+            id="pesan"
+            name="pesan"
+            rows="5"
+            minlength="20"
+            placeholder="Tuliskan pesan kamu..."
+            required
+            aria-describedby="pesan-error"></textarea>
           <p id="pesan-error" class="field-error" aria-live="polite"></p>
         </div>
 
@@ -103,23 +166,33 @@
       </form>
     </section>
 
+    <!-- Hasil Form -->
     <section aria-labelledby="hasil-form">
       <h2 id="hasil-form">Hasil Form</h2>
       <pre id="preview-form" aria-live="polite">Preview akan muncul setelah form valid.</pre>
     </section>
 
+    <!-- Preferensi -->
     <section aria-labelledby="judul-preferensi">
       <h2 id="judul-preferensi">Preferensi</h2>
-      <button type="button" id="simpan-preferensi">Simpan Preferensi</button>
-      <button type="button" id="hapus-preferensi">Hapus Preferensi</button>
+      <div class="card-actions">
+        <button type="button" id="simpan-preferensi">Simpan Preferensi</button>
+        <button type="button" id="hapus-preferensi">Hapus Preferensi</button>
+      </div>
     </section>
 
+    <!-- Newsletter -->
     <section aria-labelledby="judul-newsletter">
       <h2 id="judul-newsletter">Newsletter</h2>
       <form id="form-newsletter" novalidate>
         <div class="field">
           <label for="newsletter-email">Alamat Email</label>
-          <input type="email" id="newsletter-email" name="newsletter-email" required aria-describedby="newsletter-error">
+          <input
+            type="email"
+            id="newsletter-email"
+            name="newsletter-email"
+            required
+            aria-describedby="newsletter-error" />
           <p id="newsletter-error" class="field-error" aria-live="polite"></p>
         </div>
         <button type="submit">Berlangganan</button>
@@ -127,18 +200,33 @@
       </form>
     </section>
 
+    <!-- Kontak Langsung -->
     <section aria-labelledby="info-kontak">
       <h2 id="info-kontak">Kontak Kopi Kenangan</h2>
-      <p>Jika ingin bertanya terlebih dahulu, kamu juga dapat menghubungi kami melalui WhatsApp.</p>
-      <p><a class="contact-link" href="https://wa.me/6281234567890">Hubungi Kopi Kenangan melalui WhatsApp</a></p>
+      <p>
+        Jika ingin bertanya terlebih dahulu, kamu juga dapat menghubungi kami melalui WhatsApp.
+      </p>
+      <p>
+        <a
+          class="contact-link button"
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          rel="noopener">
+          Hubungi Kopi Kenangan melalui WhatsApp
+        </a>
+      </p>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>&copy; 2026 Kopi Kenangan. Semua hak dilindungi.</p>
+    <p>© 2026 Kopi Kenangan. Semua hak dilindungi.</p>
   </footer>
 
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
   <script src="js/form.js" defer></script>
   <script src="js/newsletter.js" defer></script>
 </body>
+
 </html>
